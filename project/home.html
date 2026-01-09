@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wi-Fi Hotspot Monitoring</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Login Protection -->
+<script>
+  if (localStorage.getItem("login") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+<header class="header">
+  <h2>📡 Wi-Fi Hotspot Monitoring Dashboard</h2>
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="district.html">District Search</a>
+    <button onclick="logout()">Logout</button>
+  </nav>
+</header>
+
+<section class="cards">
+  <div class="card fade-in">
+    <h3>Total Hotspots</h3>
+    <p id="total">128</p>
+  </div>
+
+  <div class="card fade-in delay1">
+    <h3>Active Hotspots</h3>
+    <p id="active">96</p>
+  </div>
+
+  <div class="card fade-in delay2">
+    <h3>Avg Utilization</h3>
+    <p id="utilization">68%</p>
+  </div>
+
+  <div class="card alert fade-in delay3">
+    <h3>Critical Districts</h3>
+    <p id="critical">12</p>
+  </div>
+</section>
+
+<div class="message slide-up">
+  ⚠ Many districts are below the required Wi-Fi penetration target.
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

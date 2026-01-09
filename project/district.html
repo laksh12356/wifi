@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>District Wi-Fi Search</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<script>
+  if (localStorage.getItem("login") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+<header class="header">
+  <h2>🗺️ District Wi-Fi Details</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="district.html" class="active">District Search</a>
+   <section class="search-box">
+  <input type="text" id="districtInput" placeholder="Enter District Name">
+  <button onclick="searchDistrict()">Search</button>
+  <button class="next-btn" onclick="nextDistrict()">Next District ▶</button>
+</section>
+  </nav>
+</header>
+
+<section class="search-box">
+  <input type="text" id="districtInput" placeholder="Enter District Name">
+  <button onclick="searchDistrict()">Search</button>
+</section>
+
+<section class="result fade-in" id="result">
+  <h3 id="districtName">—</h3>
+  <p>📡 Total Hotspots: <span id="hotspots">—</span></p>
+  <p>📶 Active Hotspots: <span id="activeHotspots">—</span></p>
+  <p>⏱ Avg Usage: <span id="usage">—</span></p>
+</section>
+
+<div class="map-placeholder slide-up">
+  🗺️ Interactive Map (Future Integration)
+</div>
+
+<script src="district.js"></script>
+</body>
+</html>
